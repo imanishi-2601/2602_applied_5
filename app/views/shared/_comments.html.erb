@@ -1,0 +1,21 @@
+      <% if book.comments.any? %>
+        <% book.comments.each do |comment| %>
+          <div class="comment-item">
+            <div class="comment-meta">
+              <span class="comment-user"><%= comment.user.name %></span>
+              <span class="comment-time"><%= l(comment.created_at, format: :short) %></span>
+            </div>
+            <div class="comment-body-inline">
+              <%= comment.body %>
+            </div>
+            <% if comment.user == current_user %>
+              <%= link_to "Destroy", book_comment_path(@book, comment),
+                  class: "btn btn-sm btn-danger",
+                  data: { turbo_method: :delete, turbo_confirm: "このコメントを削除しますか？" } %>
+            <% end %>
+          </div>
+
+        <% end %>
+        <% else %>
+          <p>まだコメントはありません。</p>
+        <% end %>

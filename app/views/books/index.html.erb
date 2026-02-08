@@ -18,13 +18,13 @@
           <%= render "shared/search_form", user: @user, books: @books , new_book: @new_book %>
 
           <h1>Books</h1>
-          <h1>検索結果</h1>
 
           <table class="users-table">
             <tbody>
               <th></th>
               <th>Title</th>
               <th>Opinion</th>
+              <th></th>
 
               <% @books.each do |book| %>
               <tr>
@@ -41,11 +41,17 @@
                 <td>
                   <%= book.body %>
                 </td>
+
+                <td>
+                  <div id="favorite_button_<%= book.id %>">
+                    <%=render "shared/favorite_button", book: book %>
+                  </div>
+                </td>
               </tr>
-            <% end %>
+              <% end %>
             </tbody>
           </table>
-
+        </div>
       <% if @books.empty? %>
         <p>該当する投稿はありません</p>
       <% end %>

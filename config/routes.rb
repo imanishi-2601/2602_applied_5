@@ -3,7 +3,12 @@ Rails.application.routes.draw do
   resources :users,
     only: [:new, :create, :index, :show, :edit, :update] ,
     path: 'users',
-    path_names: { new: 'sign_up' }
+    path_names: { new: 'sign_up' } do
+        member do
+      post :follow
+      delete :unfollow
+    end
+  end
 
   resource :session
   resources :passwords, param: :token
@@ -13,17 +18,13 @@ Rails.application.routes.draw do
       get :search
     end
 
-    resource :favorite, only: [:create, :destroy]
+    resources :favorites, only: [:create, :destroy]
     resources :comments, only: [:create, :destroy]
   end
 
 
-  resources :users do
-    member do
-      post :follow
-      delete :unfollow
-    end
-  end
+  #resources :users do
+
 
 
   root "homes#top"

@@ -4,12 +4,23 @@ class CommentsController < ApplicationController
     @comment = @book.comments.new(comment_params)
     @comment.user = Current.session.user
 
-    if @comment.save
-      redirect_back fallback_location: book_path(@book), notice: "Comment created!"
-    else
-      redirect_back fallback_location: book_path(@book), alert: "Comment failed."
-    end
-  end
+    respond_to do |format|
+      if @comment.save
+      #同期通信用
+        #redirect_back fallback_location: book_path(@book), notice: "Comment created!"
+      #else
+        #redirect_back fallback_location: book_path(@book), alert: "Comment failed."
+      #end
+
+      #非同期通信用
+        format.turbo_stream
+        format.html { redirect_back fallback_location: books_path }
+      else
+        format.turbo_stream   # ← 画面差し替え枠を返す（成功時と同じ枠）
+        format.html { redirect_back fallback_location: books_path, alert: "Comment failed." }
+      end #if用
+    end #respond_to用
+  end #create用
 
   def destroy
     @book = Book.find(params[:book_id])

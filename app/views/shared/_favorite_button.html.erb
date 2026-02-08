@@ -1,0 +1,18 @@
+<div id="favorite_button_<%= book.id %>">
+
+  <%# レコードを取得してidを使えるようにする %>
+  <% favorite = book.favorites.find_by(user: current_user) %>
+  <% liked = favorite.present? %>
+
+  <%# liked のときは destroy に必要な favorite.id を含むパスを使う %>
+  <%= link_to(
+        liked ? book_favorite_path(book, favorite) : book_favorites_path(book),
+        data: { turbo_method: liked ? :delete : :post },
+        class: "favorite-link"
+      ) do %>
+
+    <i class="bi <%= liked ? "bi-heart-fill text-danger" : "bi-heart" %>"></i>
+
+  <% end %>
+
+</div>

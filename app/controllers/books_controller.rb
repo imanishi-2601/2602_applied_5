@@ -28,6 +28,8 @@ class BooksController < ApplicationController
     # @book は set_book で取得済み（右：本の詳細）
     @user     = @book.user                    # 左カラム User info（本の投稿者）
     @new_book = Book.new                      # 左カラム New bookフォーム
+    @book     = Book.new
+    @book     = Book.find(params[:id])
     @comments = @book.comments.includes(:user).order(created_at: :desc)
   end
 
