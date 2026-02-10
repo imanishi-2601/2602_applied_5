@@ -1,0 +1,6 @@
+<%= form_with model: [book, comment] do |f| %>
+  <%= f.text_area :body %>
+  <div>
+    <%= f.submit "Create Comment", class: "btn btn-success align-self-start" %>
+  </div>
+<% end %>

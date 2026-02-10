@@ -14,10 +14,10 @@ class CommentsController < ApplicationController
 
       #非同期通信用
         format.turbo_stream
-        format.html { redirect_back fallback_location: books_path }
+        format.html { redirect_back fallback_location: book_path(@book), notice: "Comment created!" }
       else
         format.turbo_stream   # ← 画面差し替え枠を返す（成功時と同じ枠）
-        format.html { redirect_back fallback_location: books_path, alert: "Comment failed." }
+        format.html { redirect_back fallback_location: book_path(@book), alert: "Comment failed." }
       end #if用
     end #respond_to用
   end #create用
@@ -25,10 +25,15 @@ class CommentsController < ApplicationController
   def destroy
     @book = Book.find(params[:book_id])
     @comment = @book.comments.find(params[:id])
-
     @comment.destroy
-    redirect_back fallback_location: book_path(@book)
-  end
+    @comments = @book.comments.includes(:user).order(created_at: :desc)
+    @comment = Comment.new
+
+    respond_to do |format|
+      format.turbo_stream
+        format.html { redirect_back fallback_location: book_path(@book), notice: "Comment destroyed!" }
+    end
+  end #destroy用
 
   private
 

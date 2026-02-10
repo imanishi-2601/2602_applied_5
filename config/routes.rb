@@ -22,14 +22,8 @@ Rails.application.routes.draw do
     resources :comments, only: [:create, :destroy]
   end
 
-
-  #resources :users do
-
-
-
   root "homes#top"
   get "home/about", to: "homes#about"
-
   get "search", to: "search#index"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

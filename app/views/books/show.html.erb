@@ -58,12 +58,11 @@
       <% end %>
 
 
-        <%= form_with model: [@book, Comment.new], local: true do |f| %>
-          <%= f.text_area :body %>
-          <div>
-            <%= f.submit "Create Comment", class: "btn btn-success align-self-start" %> <% end %>
-          </div>
-
+      <div id="comment_form_<%= @book.id %>">
+        <%= render "shared/comment_form",
+            book: @book,
+            comment: Comment.new %>
+      </div>
     </div>
   </div>
 </div>

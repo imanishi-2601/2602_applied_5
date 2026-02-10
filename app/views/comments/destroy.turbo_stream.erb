@@ -1,0 +1,3 @@
+<%= turbo_stream.update "comments_#{@book.id}" do %>
+  <%= render "shared/comments", book: @book, comment: Comment.new %>
+<% end %>
